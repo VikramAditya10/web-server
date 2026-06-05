@@ -1,7 +1,7 @@
 #include <stdio.h>
 #include <unistd.h>
 #include <arpa/inet.h>
-
+#include <string.h>
 int main(){
     printf("\nStarting server ");
     int server_fd;
@@ -20,6 +20,12 @@ int main(){
    int bytes = read(client_fd, buffer, sizeof(buffer)-1);
    buffer[bytes]='\0';
    printf("%s\n", buffer);
+   char *response =  "HTTP/1.1 200 OK\r\n"
+       "Content-Type: text/plain\r\n"
+       "Content-Length: 12\r\n"
+       "\r\n"
+       "Hello World";
+   write(client_fd, response, strlen(response));
    close(client_fd);
     }
 
